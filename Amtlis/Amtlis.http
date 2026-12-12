@@ -1,0 +1,6 @@
+@Amtlis_HostAddress = http://localhost:5279
+
+GET {{Amtlis_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
