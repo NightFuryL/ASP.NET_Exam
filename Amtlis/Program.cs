@@ -4,6 +4,7 @@ using Amtlis.Common.Exceptions;
 using Amtlis.Common.Options;
 using Amtlis.Data;
 using Amtlis.Filters;
+using Amtlis.Mapping;
 using Amtlis.Middleware;
 using Amtlis.Models;
 using Amtlis.Services;
@@ -65,6 +66,11 @@ public class Program
         });
 
         builder.Services.AddAuthorization();
+
+        builder.Services.AddAutoMapper(cfg =>
+        {
+            cfg.AddMaps(typeof(MappingProfile).Assembly);
+        });
 
         builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
         builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
